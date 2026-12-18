@@ -1,0 +1,30 @@
+server:
+  port: 8083
+spring:
+  application:
+    name: appointment-service
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:5433/appointment_db
+    username: ${DB_USER:teleconsult}
+    password: ${DB_PASSWORD:teleconsult_dev}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+services:
+  doctor:
+    url: ${DOCTOR_SERVICE_URL:http://localhost:8082}
+teleconsultation:
+  meeting:
+    base-url: ${MEETING_BASE_URL:https://meet.jit.si}
