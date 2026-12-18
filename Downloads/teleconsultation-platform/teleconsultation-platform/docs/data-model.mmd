@@ -1,8 +1,0 @@
-erDiagram
-  USERS { BIGINT id PK STRING full_name STRING email UK STRING password_hash STRING role }
-  DOCTORS { BIGINT id PK STRING full_name STRING specialty STRING email STRING availability }
-  APPOINTMENTS { BIGINT id PK BIGINT patient_id BIGINT doctor_id DATE appointment_date TIME appointment_time STRING status STRING meeting_url }
-  NOTIFICATION_LOGS { BIGINT id PK STRING event_name TEXT message TIMESTAMP received_at }
-  USERS ||--o{ APPOINTMENTS : "patient (référence logique)"
-  DOCTORS ||--o{ APPOINTMENTS : "médecin (référence logique)"
-  APPOINTMENTS ||--o{ NOTIFICATION_LOGS : "événements (référence logique)"
